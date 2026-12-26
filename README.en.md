@@ -1,0 +1,57 @@
+<div align="center">
+
+# LumaDock
+
+**A macOS-style Dock and glass menu bar for Windows 11**
+
+[简体中文](README.md)　·　English
+
+[**Download for Windows 11 x64**](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip)　·　[Releases and checksums](https://github.com/kahomesl/LumaDock/releases)　·　[Report an issue](https://github.com/kahomesl/LumaDock/issues)
+
+![Illustration of the Dock with unread badges, a glass menu bar and a message preview](demo.png)
+
+<sub>Illustration with fictional apps, messages, avatars and usage data.</sub>
+
+</div>
+
+When you close a chat window to the tray, it can disappear from your workspace even though the app is still running. LumaDock keeps a running indicator under supported apps and puts the tray next to the clock. Click a Dock icon to return to an existing window, or hover to choose between windows.
+
+## New in v1.0.1
+
+- **Automatic interface language.** LumaDock follows your Windows display language. It supports English, Simplified Chinese and Traditional Chinese. Other languages fall back to English. Switching keyboards leaves the interface unchanged.
+- **High-DPI layout recovery.** The Dock and menu bar check their physical bounds and correct unexpected resizing or drift after display changes, resume or full-screen apps.
+
+## What changes on your desktop
+
+| Where | What you can do |
+| --- | --- |
+| **Dock** | Glide across icons to magnify them. Drag to reorder, pin favorites and preview open windows. In always-visible mode, maximized windows leave room for the Dock. |
+| **Top menu bar** | Reach the app library, search, sound output, Wi-Fi, Bluetooth and the system tray. Open **•••** next to the bell to find background apps. |
+| **Glass surfaces** | See the background blur through rounded translucent panels. Windows composition, high contrast and display settings determine the effect. |
+| **Notifications** | Supported Windows banners move to the upper right and retain their original actions. When an app only flashes its taskbar button, LumaDock can show a compact fallback card. |
+| **Unread badges** | Supported chat and email apps show a numeric badge when their window title exposes a reliable count. A red dot indicates attention when the number is unknown. A white dot means the app is running. |
+| **Local AI usage** | Hover over the cloud to see available Codex plan and usage-limit snapshots alongside local Codex and Claude Code token totals. Availability depends on local records. |
+
+## First launch
+
+1. Download **LumaDock-Win11-x64.zip** from [Releases](https://github.com/kahomesl/LumaDock/releases/latest). GitHub's automatically generated source archives contain the documentation and demo images only.
+2. Extract all three files into one folder. Keep **LumaDock.Recovery.exe** next to **LumaDock.exe** and start **LumaDock.exe** as a standard user. This is an unsigned desktop build for Windows 11 x64 with .NET Framework 4.8.
+3. The primary Windows taskbar is hidden while LumaDock runs by default. To keep it visible, click the blue icon at the top left and turn off **Hide Windows Taskbar**. Enable **Launch at Sign-in** in that menu for startup at sign-in.
+
+**Updating from an earlier version?** Quit LumaDock, extract the new files into the same folder and start the app again. Your existing pins and preferences are stored separately. [Get v1.0.0](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.0)
+
+**Exit and restore** — Choose **Quit LumaDock** from the top-left blue icon. If the top bar is hidden, right-click empty Dock space, choose **Desktop & Startup** and enable **Show Menu Bar**. To uninstall, disable startup first, exit and remove the extracted folder. The companion process helps restore the taskbar after unexpected exits.
+
+## Message previews and compatibility
+
+- **WeChat previews are experimental and off by default.** Open the bell menu and enable **Top-Right Banners** and **WeChat Previews**. Keep the desktop client signed in on the Chats page. **Connected** means the conversation list was available. **Waiting for Chats** means it was unavailable at the last check.
+- Where Windows accessibility exposes a unique conversation and its new unread state, the card can show the conversation name and latest summary. A labeled, unobscured avatar can appear beside it. Otherwise the card uses an initial or the app icon. Clicking tries to select the same conversation only when the original window, ID and name still match and the client supports selection.
+- Some WeChat builds stop exposing conversations when minimized or closed to the tray. We observed this in the tray with version 4.2.2.14. In this case a generic alert depends on the client requesting attention. Muted conversations, multiple accounts, custom popups and web tabs may behave differently.
+- Numeric badges use explicit totals from supported titles or the WeChat chat tab. The app never uses flash frequency or the sum of visible chat rows to estimate an unread total. Other apps control their own native notification text, avatars and click destinations.
+- **Privacy** — Preview processing stays on this PC. LumaDock does not save chat summaries or avatars to files, open chat databases or inject code into chat clients. Disable previews before screen sharing. Layout, pinned paths and a local usage index are stored under **%LOCALAPPDATA%\LumaDock**. Keep that folder private.
+
+## Feedback
+
+[Open an issue](https://github.com/kahomesl/LumaDock/issues) with your Windows version, display language, scaling level and steps to reproduce the problem. Please remove account information, chat content, tokens and local configuration files before posting.
+
+This repository distributes ready-to-run binaries, documentation and demo illustrations. Application source code is private. Product names and trademarks belong to their respective owners.
