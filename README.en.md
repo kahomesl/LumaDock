@@ -16,10 +16,15 @@
 
 When you close a chat window to the tray, it can disappear from your workspace even though the app is still running. LumaDock keeps a running indicator under supported apps and puts the tray next to the clock. Click a Dock icon to return to an existing window, or hover to choose between windows.
 
-## New in v1.0.1
+## In-app updates from v1.0.2
 
-- **Automatic interface language.** LumaDock follows your Windows display language. It supports English, Simplified Chinese and Traditional Chinese. Other languages fall back to English. Switching keyboards leaves the interface unchanged.
-- **High-DPI layout recovery.** The Dock and menu bar check their physical bounds and correct unexpected resizing or drift after display changes, resume or full-screen apps.
+When a dot appears on the blue icon at the top left, open its menu and choose **Update & Restart**. LumaDock downloads and verifies the package, replaces only the app, taskbar recovery tool and guide in the same folder, then restarts. **Your pinned apps stay in order, and your preferences and startup settings stay intact.**
+
+- To check right away, open the blue icon menu and choose **Check for Updates…**. If the menu bar is hidden, right-click empty Dock space and open **Desktop & Startup**.
+- LumaDock checks GitHub for stable releases about 45 seconds after launch, then every 12 hours. If a check fails, it retries in about an hour. The package downloads only when you choose to update.
+- Your account needs write access to the app folder. LumaDock won't request administrator privileges.
+
+**Using [v1.0.1](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.1) or [v1.0.0](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.0)?** You'll need one manual upgrade. Quit LumaDock from the top-left menu, extract the [latest ZIP](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) into the original folder, replace the old files and start **LumaDock.exe**. Future updates are available inside the app.
 
 ## What changes on your desktop
 
@@ -31,6 +36,7 @@ When you close a chat window to the tray, it can disappear from your workspace e
 | **Notifications** | Supported Windows banners move to the upper right and retain their original actions. When an app only flashes its taskbar button, LumaDock can show a compact fallback card. |
 | **Unread badges** | Supported chat and email apps show a numeric badge when their window title exposes a reliable count. A red dot indicates attention when the number is unknown. A white dot means the app is running. |
 | **Local AI usage** | Hover over the cloud to see available Codex plan and usage-limit snapshots alongside local Codex and Claude Code token totals. Availability depends on local records. |
+| **Display settings** | The Dock and menu bar adjust their size and position when you change the resolution or scaling, wake your PC or leave a full-screen app. |
 
 ## First launch
 
@@ -38,7 +44,9 @@ When you close a chat window to the tray, it can disappear from your workspace e
 2. Extract all three files into one folder. Keep **LumaDock.Recovery.exe** next to **LumaDock.exe** and start **LumaDock.exe** as a standard user. This is an unsigned desktop build for Windows 11 x64 with .NET Framework 4.8.
 3. The primary Windows taskbar is hidden while LumaDock runs by default. To keep it visible, click the blue icon at the top left and turn off **Hide Windows Taskbar**. Enable **Launch at Sign-in** in that menu for startup at sign-in.
 
-**Updating from an earlier version?** Quit LumaDock, extract the new files into the same folder and start the app again. Your existing pins and preferences are stored separately. [Get v1.0.0](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.0)
+LumaDock follows your Windows display language. It supports English, Simplified Chinese and Traditional Chinese. Other languages fall back to English. Switching keyboards leaves the interface unchanged.
+
+**Update privacy** — LumaDock checks [this project's GitHub releases](https://github.com/kahomesl/LumaDock/releases) over HTTPS. It doesn't send your pins, settings, messages or AI usage. Before installing, it checks the version and archive contents and uses the SHA-256 digest supplied by GitHub to verify that the download matches the published file.
 
 **Exit and restore** — Choose **Quit LumaDock** from the top-left blue icon. If the top bar is hidden, right-click empty Dock space, choose **Desktop & Startup** and enable **Show Menu Bar**. To uninstall, disable startup first, exit and remove the extracted folder. The companion process helps restore the taskbar after unexpected exits.
 
