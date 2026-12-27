@@ -6,7 +6,7 @@
 
 简体中文　·　[English](README.en.md)
 
-[**下载 Windows 11 x64 便携版**](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip)　·　[版本与校验](https://github.com/kahomesl/LumaDock/releases)　·　[反馈问题](https://github.com/kahomesl/LumaDock/issues)
+[**下载 Windows 11 x64 安装包（EXE）**](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Setup-Win11-x64.exe)　·　[便携版 ZIP](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip)　·　[版本与校验](https://github.com/kahomesl/LumaDock/releases)　·　[反馈问题](https://github.com/kahomesl/LumaDock/issues)
 
 ![LumaDock 中文界面示意，顶栏集中显示设备与用量，Dock 展示图标放大和未读数字角标](demo-zh.png)
 
@@ -16,23 +16,30 @@
 
 **LumaDock 是一个适用于 Windows 11 的 macOS 风格桌面工具。** 用鼠标划过 Dock，图标随指针连续放大。微信缩回托盘后，可以从顶栏找到它。想换耳机，在顶栏点音量就能选输出设备。退出后，原来的 Windows 任务栏重新出现。
 
-## v1.0.2 起支持应用内更新
+## v1.0.3 起可在应用内查看更新说明和下载进度
 
-顶栏左上角的蓝色图标出现小圆点时，打开菜单，选择 **「更新并重启」**。LumaDock 会下载并校验新版，在原目录替换主程序、任务栏恢复程序和使用说明，然后重新启动。**固定图标及顺序、个人偏好和登录启动设置都会保留。**
+1. **先看更新内容。** 点右上角的更新通知，或在顶栏左上角的蓝色图标出现小圆点时，打开菜单，选择 **「查看更新」**。在毛玻璃面板里滚动阅读本次更新说明。
+2. **决定何时安装。** 点 **「更新并重启」** 才会开始下载。面板会显示下载百分比、已下载大小和总大小，随后显示校验和重启状态。点击面板外部即可收起，下载会继续。重新打开原菜单就能查看进度。
+3. **保留原有布局。** LumaDock 会在原目录替换主程序、任务栏恢复程序和使用说明，然后自动重启。固定图标及顺序、个人偏好和登录启动设置都会保留。
 
 - 想立即检查，点左上角蓝色图标 →「检查更新…」。顶栏隐藏时，右键 Dock 空白处 →「桌面与启动设置」。
-- 启动约 45 秒后首次检查 GitHub 正式版，之后每 12 小时检查一次。检查失败约 1 小时后重试。只有你选择更新时才会下载程序包。
-- 更新需要当前账户能写入程序所在文件夹。LumaDock 不会请求管理员权限。
+- 启动约 45 秒后首次检查 GitHub 正式版，之后每 12 小时检查一次。检查失败约 1 小时后重试。
+- 安装版和便携版都通过 ZIP 包在原目录更新。当前账户需要有该目录的写入权限，无需管理员权限。
+
+**从 [v1.0.2](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.2) 升级？** 直接在原菜单选择「更新并重启」。安装 v1.0.3 时仍显示旧版界面，下次有新版时就能看到更新说明和下载进度。
 
 **从 [v1.0.1](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.1) 或 [v1.0.0](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.0) 升级？** 这两个版本需要手动升级一次。先从左上角菜单退出 LumaDock，将[新版 ZIP](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) 完整解压到原目录，覆盖旧文件，再启动 **LumaDock.exe**。以后就能在应用内更新。
 
-## 上手只需三步
+## 安装与启动
 
-1. 下载 [Windows 11 x64 便携版](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip)。请选择发行页中的这个 ZIP，GitHub 自动生成的源码归档只含介绍和演示图。
-2. 把三个文件完整解压到固定文件夹，保留同目录下的 **LumaDock.Recovery.exe**，双击 **LumaDock.exe**。程序依赖 .NET Framework 4.8，使用普通用户权限即可。当前版本未做代码签名。
-3. 点击顶栏左上角的蓝色图标，可开启「登录时自动启动」。程序运行时默认隐藏主屏 Windows 任务栏，需要同时显示时取消「隐藏 Windows 任务栏」。
+- **安装版（推荐）**　运行 [LumaDock-Setup-Win11-x64.exe](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Setup-Win11-x64.exe)，从开始菜单启动 LumaDock。安装位置为 `%LOCALAPPDATA%\Programs\LumaDock`，仅供当前用户使用，无需管理员权限。
+- **便携版**　将 [LumaDock-Win11-x64.zip](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) 中的三个文件完整解压到固定文件夹，双击 **LumaDock.exe**。请将 **LumaDock.Recovery.exe** 与主程序放在一起。GitHub 自动生成的源码归档只含介绍和演示图。
 
-界面跟随 Windows 显示语言，支持简体中文、繁体中文和英文。其他显示语言使用英文，切换输入法不会改变界面。
+**正在用便携版？** 建议使用应用内更新，或退出后用新版 ZIP 覆盖原目录。若要改用安装版，请先取消便携版的「登录时自动启动」并退出，再运行安装包，按需重新开启自启动，以免登录时仍打开旧版。个人配置会保留。
+
+点击顶栏左上角的蓝色图标，可开启「登录时自动启动」。程序运行时默认隐藏主屏 Windows 任务栏，需要同时显示时取消「隐藏 Windows 任务栏」。
+
+程序依赖 .NET Framework 4.8，当前版本未做代码签名。界面跟随 Windows 显示语言，支持简体中文、繁体中文和英文。其他显示语言使用英文，切换输入法不会改变界面。
 
 ## 桌面上的常用操作
 
@@ -42,10 +49,11 @@
 | 固定和整理应用 | 拖动图标调整顺序，右键管理固定项。常驻模式会为最大化窗口预留空间。 |
 | 找回原右下角的后台应用 | 点顶栏铃铛旁的 **•••**。第三方托盘菜单不兼容时，点「原生托盘」临时显示原任务栏。 |
 | 切换网络和音频 | 从顶栏选择 Wi-Fi、蓝牙设备或音频输出。设备权限、驱动和配对状态会影响可用操作。 |
+| 查看公网出口 | 顶栏显示国旗和完整的公网出口 IP。将鼠标悬停在地址上，查看本机局域网 IP、系统代理、自动配置脚本（PAC）和 TUN 状态。点击地址可刷新。 |
 | 查看 AI 用量 | 悬停云朵，查看本机 Codex 和 Claude Code 用量。套餐、额度和重置时间取决于 Codex 最近一次本地记录。 |
 | 恢复原桌面 | 左上角蓝色图标 →「退出 LumaDock」。若顶栏已隐藏，右键 Dock 空白处 →「桌面与启动设置」→「显示顶部菜单栏」。 |
 
-顶栏、Dock 和菜单使用 Windows 合成器绘制圆角毛玻璃。高对比度或系统合成能力受限时会使用较深的半透明背景。主屏分辨率或缩放变化、从睡眠恢复或退出全屏后，程序会自动校正顶栏和 Dock 的尺寸与位置。
+v1.0.3 重绘了顶栏状态图标。顶栏、Dock 和菜单使用 Windows 合成器绘制圆角毛玻璃。高对比度或系统合成能力受限时会使用较深的半透明背景。主屏分辨率或缩放变化、从睡眠恢复或退出全屏后，程序会自动校正顶栏和 Dock 的尺寸与位置。
 
 ## 微信通知与未读数
 
@@ -59,11 +67,13 @@
 
 ## 隐私与卸载
 
+**公网 IP 查询**　LumaDock 启动后会自动通过 HTTPS 请求 `www.cloudflare.com/cdn-cgi/trace`。查询成功后约每 10 分钟复查一次，网络状态变化或点击地址可提前刷新。Cloudflare 会看到这次请求的出口 IP，LumaDock 只在内存中保留查询结果。启用分流时，国旗和地址只代表这次请求，其他应用可能使用不同的出口。分享截图时请遮挡地址。
+
 LumaDock 通过 HTTPS 查询[本仓库的正式版](https://github.com/kahomesl/LumaDock/releases)，不上传固定项、设置、聊天内容或 AI 用量。安装前会检查版本和压缩包内容，并用 GitHub 提供的 SHA-256 校验值确认下载文件与仓库发布的文件一致。
 
 微信预览使用 Windows 无障碍接口在本机处理，不保存消息摘要或头像文件，不打开聊天数据库，不向微信注入代码。共享屏幕前建议关闭消息预览。AI 统计使用本机已有的会话记录，布局、固定路径和用量索引存放在 **%LOCALAPPDATA%\LumaDock**，请勿公开该目录。
 
-卸载时先取消「登录时自动启动」，再正常退出并删除解压目录。想保留个人布局，可以留下本地配置。任务栏恢复程序用于主程序意外退出时恢复原任务栏。
+卸载前先取消「登录时自动启动」并正常退出。安装版可从 Windows「设置」→「应用」→「已安装的应用」中卸载 LumaDock，便携版可直接删除解压目录。个人配置会保留。任务栏恢复程序用于主程序意外退出时恢复原任务栏。
 
 ## 反馈问题
 
