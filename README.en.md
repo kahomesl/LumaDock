@@ -16,7 +16,11 @@
 
 When you close a chat window to the tray, it can disappear from your workspace even though the app is still running. LumaDock keeps a running indicator under supported apps and puts the tray next to the clock. Click a Dock icon to return to an existing window, or hover to choose between windows.
 
-## Release notes and download progress in v1.0.3
+## v1.0.4 · Public IP refresh after switching FlClash nodes
+
+LumaDock typically starts a lookup about a second after it detects a change to the FlClash database file. It groups rapid changes into a single check. Network conditions affect how soon the result appears. Hover over the address in the menu bar to see **a flag beside your public IP and a computer icon beside your local IP**. Click the address to refresh without changing your proxy settings. This release also refines icon sizes, spacing and hover and press animations in the menu bar.
+
+## In-app updates
 
 1. **See what changed.** Click the update notification at the top right, or choose **View Update** when a dot appears on the blue icon at the top left. Scroll through the release notes in the glass panel.
 2. **Choose when to install.** Click **Update & Restart** to start the download. The panel shows the percentage and the amount downloaded out of the total, followed by verification and restart status. Click outside the panel to hide it. The download continues, and you can reopen the same menu to check progress.
@@ -26,7 +30,7 @@ When you close a chat window to the tray, it can disappear from your workspace e
 - LumaDock checks GitHub for stable releases about 45 seconds after launch, then every 12 hours. If a check fails, it retries in about an hour.
 - Both editions use the ZIP for in-place updates. Your account needs write access to the app folder. LumaDock won't request administrator privileges.
 
-**Using [v1.0.2](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.2)?** Choose **Update & Restart** in the existing menu. You'll see the previous interface while installing v1.0.3. The new panel will show release notes and download progress the next time an update is available.
+**Using [v1.0.2](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.2)?** Choose **Update & Restart** in the existing menu. You'll see the previous interface during this upgrade. The new panel will show release notes and download progress the next time an update is available.
 
 **Using [v1.0.1](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.1) or [v1.0.0](https://github.com/kahomesl/LumaDock/releases/tag/v1.0.0)?** You'll need one manual upgrade. Quit LumaDock from the top-left menu, extract the [latest ZIP](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) into the original folder, replace the old files and start **LumaDock.exe**. Future updates are available inside the app.
 
@@ -35,7 +39,7 @@ When you close a chat window to the tray, it can disappear from your workspace e
 | Where | What you can do |
 | --- | --- |
 | **Dock** | Glide across icons to magnify them. Drag to reorder, pin favorites and preview open windows. In always-visible mode, maximized windows leave room for the Dock. |
-| **Top menu bar** | v1.0.3 introduces redrawn status icons. Reach the app library, search, sound output, Wi-Fi, Bluetooth and the system tray. Open **•••** next to the bell to find background apps. |
+| **Top menu bar** | Reach the app library, search, sound output, Wi-Fi, Bluetooth and the system tray. Open **•••** next to the bell to find background apps. |
 | **Public IP** | The menu bar shows a country flag and the full public IP address. Hover over the address to see your local IP and the status of the system proxy, proxy auto-configuration (PAC) and TUN. Click the address to refresh. |
 | **Glass surfaces** | See the background blur through rounded translucent panels. Windows composition, high contrast and display settings determine the effect. |
 | **Notifications** | Supported Windows banners move to the upper right and retain their original actions. When an app only flashes its taskbar button, LumaDock can show a compact fallback card. |
@@ -54,7 +58,9 @@ The primary Windows taskbar is hidden while LumaDock runs by default. To keep it
 
 This unsigned build requires .NET Framework 4.8. LumaDock follows your Windows display language. It supports English, Simplified Chinese and Traditional Chinese. Other languages fall back to English. Switching keyboards leaves the interface unchanged.
 
-**Public IP lookup** — At startup, LumaDock automatically requests `www.cloudflare.com/cdn-cgi/trace` over HTTPS. After a successful lookup, it checks again about every 10 minutes. Network changes or a click on the address can trigger an earlier check. Cloudflare sees the public IP used for that request. LumaDock keeps the result in memory only. If you use split routing, the flag and address reflect only the route to Cloudflare. Other apps may use a different public IP. Hide the address before sharing screenshots.
+**Public IP lookup** — At startup, LumaDock automatically requests `www.cloudflare.com/cdn-cgi/trace` over HTTPS. After a successful lookup, it checks again about every 2 minutes if it detects a system proxy, PAC script or TUN adapter, and about every 10 minutes otherwise. Cloudflare sees the public IP used for that request. LumaDock keeps the result in memory only. If you use split routing, the flag and address reflect only the route to Cloudflare. Other apps may use a different public IP. Hide the address before sharing screenshots.
+
+**Earlier checks** — LumaDock watches for database file changes in the default FlClash folder without reading the database. Interacting with a Clash window, switching away from it, or changing network or proxy settings can also trigger a check.
 
 **Update privacy** — LumaDock checks [this project's GitHub releases](https://github.com/kahomesl/LumaDock/releases) over HTTPS. It doesn't send your pins, settings, messages or AI usage. Before installing, it checks the version and archive contents and uses the SHA-256 digest supplied by GitHub to verify that the download matches the published file.
 
