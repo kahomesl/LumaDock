@@ -73,7 +73,7 @@ When a chat window closes to the tray, LumaDock keeps a running indicator under 
 ## Installation and first launch
 
 - **Installer (recommended)** — Run [LumaDock-Setup-Win11-x64.exe](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Setup-Win11-x64.exe), then launch LumaDock from the Start menu. The installer uses `%LOCALAPPDATA%\Programs\LumaDock` for your account only. No administrator privileges are required.
-- **Portable ZIP** — Extract all three files from [LumaDock-Win11-x64.zip](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) into one folder and start **LumaDock.exe**. Keep **LumaDock.Recovery.exe** next to it. GitHub's automatically generated source archives contain the documentation and demo images only.
+- **Portable ZIP** — Extract all three files from [LumaDock-Win11-x64.zip](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) into one folder and start **LumaDock.exe**. Keep **LumaDock.Recovery.exe** next to it. Use the portable ZIP from Releases to run the app without compiling it.
 
 **Already using the portable edition?** Use in-app updates or quit and extract the latest ZIP into the same folder. To switch to the installer, turn off **Launch at Sign-in** in the portable copy and quit it first. Run the installer, then re-enable startup if desired so Windows launches the new copy. Your preferences are preserved.
 
@@ -103,8 +103,18 @@ This unsigned build requires .NET Framework 4.8. LumaDock follows your Windows d
 - Numeric badges use explicit totals from supported titles or the WeChat chat tab. The app never uses flash frequency or the sum of visible chat rows to estimate an unread total. Other apps control their own native notification text, avatars and click destinations.
 - **Privacy** — Preview processing stays on this PC. LumaDock does not save chat summaries or avatars to files, open chat databases or inject code into chat clients. Disable previews before screen sharing. Layout, pinned paths and a local usage index are stored under **%LOCALAPPDATA%\LumaDock**. Keep that folder private.
 
+## Build from source
+
+The main branch contains the 1.1.1.8 development source. Published installers and portable packages remain tied to their release tags and may differ from main.
+
+On Windows 11 x64, run `.\build.cmd` from the repository root. It uses the system .NET Framework 4.x compiler, WPF and Windows metadata to produce `bin\LumaDock.exe`.
+
+- For the native recovery helper, put Zig 0.13.0 on PATH or set `ZIG_EXE` to the path of zig.exe before building. A clean checkout without Zig uses the built-in .NET recovery process.
+- To make an installer, build both executables first, then run `makensis setup.nsi` with NSIS 3.
+- [src](src) contains the application, [assets](assets) includes resources and attribution, and [tests](tests) contains standalone test entry points. Some tests interact with the Windows desktop. Run them individually in a test environment.
+
 ## Feedback
 
 [Open an issue](https://github.com/kahomesl/LumaDock/issues) with your Windows version, display language, scaling level and steps to reproduce the problem. Please remove account information, chat content, tokens and local configuration files before posting.
 
-This repository distributes ready-to-run binaries, documentation and demo illustrations. Application source code is private. Product names and trademarks belong to their respective owners.
+Product names and trademarks belong to their respective owners.

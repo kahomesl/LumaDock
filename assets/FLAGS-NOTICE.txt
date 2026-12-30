@@ -1,0 +1,11 @@
+Country and territory flags
+
+The artwork comes from hampusborgos/country-flags, based on Wikimedia Commons.
+https://github.com/hampusborgos/country-flags/tree/c09927e63705529bbf59ca6684cd9b23225dddad
+
+The upstream README describes the flags as public domain. National or local
+rules may still apply to their use. Upstream flags.json lists individual sources.
+
+LumaDock rasterized the two-letter SVG assets for offline geographic indicators.
+flags.png uses 16 columns of 48 x 32 pixel cells, centered at original aspect
+ratio. flags.txt lists the two-letter codes in row order, including EU and XK.

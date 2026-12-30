@@ -1,0 +1,10 @@
+/bin/
+/.LumaDock-*/
+/LumaDock-Setup-*.exe
+/LumaDock-Win11-*.zip
+/.vs/
+/layout.txt
+/widgets.json
+/desktop-stacks.json
+/token-usage.bin
+/taskbar.hidden

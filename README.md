@@ -60,7 +60,7 @@
 ## 安装与启动
 
 - **安装版（推荐）**　运行 [LumaDock-Setup-Win11-x64.exe](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Setup-Win11-x64.exe)，从开始菜单启动 LumaDock。安装位置为 `%LOCALAPPDATA%\Programs\LumaDock`，仅供当前用户使用，无需管理员权限。
-- **便携版**　将 [LumaDock-Win11-x64.zip](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) 中的三个文件完整解压到固定文件夹，双击 **LumaDock.exe**。请将 **LumaDock.Recovery.exe** 与主程序放在一起。GitHub 自动生成的源码归档只含介绍和演示图。
+- **便携版**　将 [LumaDock-Win11-x64.zip](https://github.com/kahomesl/LumaDock/releases/latest/download/LumaDock-Win11-x64.zip) 中的三个文件完整解压到固定文件夹，双击 **LumaDock.exe**。请将 **LumaDock.Recovery.exe** 与主程序放在一起。请从 Releases 下载可直接运行的便携版。
 
 **正在用便携版？** 建议使用应用内更新，或退出后用新版 ZIP 覆盖原目录。若要改用安装版，请先取消便携版的「登录时自动启动」并退出，再运行安装包，按需重新开启自启动，以免登录时仍打开旧版。个人配置会保留。
 
@@ -106,8 +106,18 @@ LumaDock 通过 HTTPS 查询[本仓库的正式版](https://github.com/kahomesl/
 
 卸载前先取消「登录时自动启动」并正常退出。安装版可从 Windows「设置」→「应用」→「已安装的应用」中卸载 LumaDock，便携版可直接删除解压目录。个人配置会保留。如果主程序意外退出，仍在运行的恢复组件会尝试恢复本次隐藏的任务栏和桌面图标。
 
+## 从源码构建
+
+主分支包含 1.1.1.8 的开发源码。已发布的安装包和便携版按各自的发布标签保留，功能可能与主分支不同。
+
+在 Windows 11 x64 上进入仓库根目录，运行 `.\build.cmd`。脚本使用系统的 .NET Framework 4.x 编译器、WPF 和 Windows 元数据，生成 `bin\LumaDock.exe`。
+
+- 如需原生恢复助手，将 Zig 0.13.0 加入 PATH 或设置 `ZIG_EXE` 指向 zig.exe，再运行构建脚本。全新检出时若没有 Zig，程序会使用内置的 .NET 恢复逻辑。
+- 制作安装包需要先生成主程序和原生助手，再使用 NSIS 3 运行 `makensis setup.nsi`。
+- [src](src) 包含程序代码，[assets](assets) 包含资源和来源说明，[tests](tests) 包含各自独立的测试入口。部分测试会与 Windows 桌面交互，请在测试环境中单独运行。
+
 ## 反馈问题
 
 请在 [Issues](https://github.com/kahomesl/LumaDock/issues) 说明 Windows 版本、显示语言、缩放比例和复现步骤。请勿附上聊天内容、访问密钥、账号信息或本地配置。
 
-本仓库发布可执行程序、使用说明和演示图，程序源码未公开。文中产品名称及商标归各自权利人所有。
+文中产品名称及商标归各自权利人所有。
